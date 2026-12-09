@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#06111b">
+<link rel="manifest" href="manifest.json">
+<title>NEXORA AI</title>
+<style>
+:root{--bg:#050c14;--panel:#0b1925;--line:#1b4052;--cyan:#5be7f4;--muted:#91a9b7;--white:#eafaff;--green:#6be5a5;--amber:#f4cc72}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 25%,#103144 0%,#071521 45%,#040910 100%);color:var(--white);font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+main{max-width:620px;margin:auto;padding:18px 15px 30px;min-height:100vh;display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:space-between;padding:8px 3px 14px}.brand{font-size:21px;font-weight:850;letter-spacing:.2em}.brand span{color:var(--cyan)}.status{font-size:11px;letter-spacing:.12em;color:var(--green)}
+.hero{text-align:center;padding:16px 0 12px}.orb{width:156px;height:156px;margin:10px auto 22px;border-radius:50%;position:relative;background:radial-gradient(circle at 38% 32%,#b5fbff 0%,#40d6e7 8%,#087b9c 29%,#07334b 58%,#020912 76%);box-shadow:0 0 35px #27cde966,0 0 90px #1bb8d333,inset 0 0 25px #7cf5ff88;animation:float 4s ease-in-out infinite}
+.orb:before,.orb:after{content:"";position:absolute;inset:-14px;border:1px solid #50dce888;border-radius:50%;transform:rotateX(67deg) rotateZ(-25deg)}.orb:after{inset:-23px;border-color:#e3d95d77;transform:rotateX(68deg) rotateZ(50deg)}.orb.active{animation:pulse 1s infinite}
+@keyframes float{50%{transform:translateY(-7px)}}@keyframes pulse{50%{box-shadow:0 0 50px #35e5ff,0 0 120px #1bb8d388,inset 0 0 32px #7cf5ff}}
+h1{font-size:27px;letter-spacing:.2em;margin:0}.tag{font-size:12px;color:var(--muted);letter-spacing:.12em;margin-top:6px}
+.card{background:linear-gradient(145deg,#0d1d2aee,#08131eee);border:1px solid var(--line);border-radius:18px;padding:15px;margin:9px 0;box-shadow:0 12px 30px #0004}
+.label{font-size:11px;color:var(--cyan);font-weight:800;letter-spacing:.14em;margin-bottom:10px}
+#answer{font-size:15px;line-height:1.55;min-height:48px;white-space:pre-wrap}.row{display:flex;gap:9px;margin-top:12px}button,select,input{font:inherit;color:var(--white);background:#102b3b;border:1px solid #24536a;border-radius:12px;padding:12px}
+button{font-weight:700;flex:1}button.primary{background:linear-gradient(100deg,#54e2ef,#34aeca);color:#04121b;border:0}button:disabled{opacity:.5}
+input{width:100%;margin:5px 0 8px}select{width:100%}.muted{color:var(--muted);font-size:12px;line-height:1.5}
+.chips{display:flex;flex-wrap:wrap;gap:7px}.chip{font-size:12px;color:#c8f4f8;border:1px solid #1b4b5d;background:#0b2634;border-radius:30px;padding:7px 10px}
+#heard{color:var(--muted);min-height:20px;font-size:13px;white-space:pre-wrap}.log{font-size:12px;color:#a9c2ce;max-height:130px;overflow:auto;white-space:pre-wrap;line-height:1.5}
+footer{text-align:center;color:#6c8795;font-size:11px;margin-top:auto;padding-top:18px}
+</style>
+</head>
+<body><main>
+<header><div class="brand">NEXORA <span>AI</span></div><div class="status" id="status">● READY</div></header>
+<section class="hero"><div class="orb" id="orb"></div><h1>NEXORA</h1><div class="tag">YOUR PERSONAL AI AGENT</div></section>
+<section class="card"><div class="label">ASSISTANT RESPONSE</div><div id="answer">Hello Boss. I am NEXORA. Tap Start Listening or type a command.</div>
+<div class="row"><button class="primary" id="listen">🎙 Start Listening</button><button id="stop">■ Stop</button></div></section>
+<section class="card"><div class="label">COMMAND INPUT</div><input id="command" placeholder="বাংলায় বা English-এ command লিখুন"><div class="row"><button class="primary" id="send">Run Command</button><button id="help">Help</button></div><div class="label" style="margin-top:15px">VOICE INPUT HEARD</div><div id="heard">Waiting for a command…</div></section>
+<section class="card"><div class="label">LANGUAGE / ভাষা</div><select id="language"><option value="bn-BD">বাংলা + বাংলা voice</option><option value="en-US">English voice</option></select><p class="muted">Speech recognition depends on browser support and internet. Voice listening starts only after you tap the button.</p></section>
+<section class="card"><div class="label">PERSONAL MEMORY</div><input id="memory" placeholder="যেমন: আমার পছন্দের ভাষা বাংলা"><div class="row"><button class="primary" id="saveMemory">Save Memory</button><button id="showMemory">View Memory</button></div><p class="muted">Memory is stored in this browser on this device. Clearing browser data may erase it.</p></section>
+<section class="card"><div class="label">10-LAYER AGENT STATUS</div><div class="chips"><span class="chip">01 Planning</span><span class="chip">02 Agent Design</span><span class="chip">03 Model: Local</span><span class="chip">04 Memory</span><span class="chip">05 Tools</span><span class="chip">06 Workflow</span><span class="chip">07 Safety</span><span class="chip">08 Logs</span><span class="chip">09 PWA</span><span class="chip">10 Improve</span></div><p class="muted">Cloud AI connection is not configured in this free starter. No API key is embedded. We will add a secure backend later.</p></section>
+<section class="card"><div class="label">ACTIVITY LOG</div><div class="log" id="logs">NEXORA initialized.</div><button id="clearLogs" style="margin-top:10px">Clear Logs</button></section>
+<footer>NEXORA AI • Full Agent Starter v0.1 • Local-first prototype</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const logLines=[];
+function log(s){logLines.unshift(new Date().toLocaleTimeString()+" — "+s);$("logs").textContent=logLines.slice(0,20).join("\n");}
+function speak(s){$("answer").textContent=s;if(!("speechSynthesis"in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s);u.lang=$("language").value;u.rate=.96;speechSynthesis.speak(u);}
+function openSafe(url){const w=window.open(url,"_blank","noopener");if(!w){speak("Your browser blocked the new tab. Please allow pop-ups for this page.");} }
+function getMem(){try{return JSON.parse(localStorage.getItem("nexora_memory")||"[]")}catch(e){return []}}
+function saveMem(s){const a=getMem();a.push({text:s,created:new Date().toISOString()});localStorage.setItem("nexora_memory",JSON.stringify(a));}
+function normalize(s){return s.toLowerCase().trim()}
+function runCommand(raw){
+ const s=normalize(raw); if(!s)return;
+ $("heard").textContent=raw;log("Command: "+raw);
+ if(/^(help|সাহায্য|কি করতে পারো|কী করতে পারো)/.test(s)){speak("I can open YouTube, open Google, search the web, tell the time and date, and save simple personal memories. More tools will be added step by step.");return;}
+ if(/youtube|ইউটিউব/.test(s)){speak("Opening YouTube, Boss.");openSafe("https://www.youtube.com");return;}
+ if(/google|গুগল/.test(s)&&/(open|খোলো|চালু|ওপেন)/.test(s)){speak("Opening Google.");openSafe("https://www.google.com");return;}
+ if(/search|সার্চ|খুঁজে/.test(s)){let q=raw.replace(/^(please\s*)?(search( for)?|সার্চ( করো)?|খুঁজে দাও)\s*/i,"").trim();if(!q)q=raw;speak("Searching the web for "+q);openSafe("https://www.google.com/search?q="+encodeURIComponent(q));return;}
+ if(/time|সময়|সময়|কয়টা|কটা/.test(s)){speak("The time is "+new Date().toLocaleTimeString($("language").value,{hour:"numeric",minute:"2-digit"}));return;}
+ if(/date|তারিখ|আজ কত/.test(s)){speak("Today is "+new Date().toLocaleDateString($("language").value,{weekday:"long",year:"numeric",month:"long",day:"numeric"}));return;}
+ if(/what do you remember|আমার স্মৃতি|কি মনে আছে|কী মনে আছে/.test(s)){const m=getMem();speak(m.length?("I remember: "+m.map(x=>x.text).join(". ")):"I do not have any saved memories yet.");return;}
+ if(/stop|বন্ধ কর|থামো/.test(s)){speechSynthesis.cancel();speak("Okay, stopped.");return;}
+ if(/hello|হ্যালো|হাই|hi\b/.test(s)){speak("Hello Boss. NEXORA is ready.");return;}
+ speak("I heard: "+raw+". This tool is not connected yet. I have added it to the activity log.");
+}
+let rec=null;
+function startVoice(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){speak("Speech recognition is not available in this browser. Try Google Chrome.");return;}if(rec){try{rec.stop()}catch(e){}}
+ rec=new SR();rec.lang=$("language").value;rec.interimResults=false;rec.maxAlternatives=1;
+ rec.onstart=()=>{$("status").textContent="● LISTENING";$("orb").classList.add("active");$("listen").disabled=true;$("heard").textContent="Listening…";};
+ rec.onresult=e=>runCommand(e.results[0][0].transcript);
+ rec.onerror=e=>{log("Voice error: "+e.error);$("heard").textContent="Voice error: "+e.error;};
+ rec.onend=()=>{$("status").textContent="● READY";$("orb").classList.remove("active");$("listen").disabled=false;};
+ try{rec.start()}catch(e){speak("Could not start microphone. Try again.");}
+}
+$("listen").onclick=startVoice;$("stop").onclick=()=>{if(rec){try{rec.stop()}catch(e){}}speechSynthesis.cancel();$("status").textContent="● READY";$("orb").classList.remove("active");speak("Voice stopped.");};
+$("send").onclick=()=>{runCommand($("command").value);$("command").value="";};$("command").addEventListener("keydown",e=>{if(e.key==="Enter")$("send").click();});
+$("help").onclick=()=>runCommand("help");
+$("saveMemory").onclick=()=>{const v=$("memory").value.trim();if(!v){speak("Please type a memory first.");return;}saveMem(v);$("memory").value="";log("Memory saved.");speak("Saved to your personal memory.");};
+$("showMemory").onclick=()=>{const m=getMem();speak(m.length?("Saved memories: "+m.map(x=>x.text).join(". ")):"No memories saved yet.");};
+$("clearLogs").onclick=()=>{logLines.length=0;$("logs").textContent="Logs cleared.";};
+if("serviceWorker"in navigator && location.protocol.startsWith("http")){navigator.serviceWorker.register("./sw.js").catch(e=>log("PWA setup unavailable: "+e.message));}
+log("10-layer starter ready. Cloud model not connected.");
+</script></body></html>
